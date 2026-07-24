@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:go_router/go_router.dart';
 import 'package:plantika/core/router/app_routes.dart';
 import 'package:plantika/core/themes/app_theme.dart';
@@ -59,6 +60,29 @@ class _IntroViewState extends State<IntroView> {
           'Conecta, comparte ideas y aprende con otros amantes de la botánica en un espacio diseñado para humanos.',
     ),
   ];
+
+  @override
+  void initState() {
+    super.initState();
+  }
+
+  bool _isPreloaded = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_isPreloaded) {
+      _isPreloaded = true;
+      _preloadAssets();
+    }
+  }
+
+  Future<void> _preloadAssets() async {
+    for (final page in _pages) {
+      await precacheImage(AssetImage(page.source), context);
+    }
+    FlutterNativeSplash.remove();
+  }
 
   @override
   void dispose() {

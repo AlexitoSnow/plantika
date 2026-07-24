@@ -45,9 +45,11 @@ class PlantDetailView extends StatelessWidget {
                 spacing: 16,
                 children: [
                   // Featured Plant Image
-                  Text(
+                  Image.asset(
                     plant.imageUrl,
-                    style: const TextStyle(fontSize: 100),
+                    height: 120,
+                    width: 120,
+                    fit: .cover,
                   ),
 
                   // Basic Info Header Box

@@ -78,12 +78,13 @@ class _CheckoutViewState extends State<CheckoutView> {
                               color: AppColors.primaryLight.withValues(
                                 alpha: 0.3,
                               ),
-                              borderRadius: BorderRadius.circular(16),
+                              borderRadius: .circular(16),
                             ),
-                            child: Center(
-                              child: Text(
+                            child: ClipRRect(
+                              borderRadius: .circular(16),
+                              child: Image.asset(
                                 widget.product.imageUrl,
-                                style: const TextStyle(fontSize: 32),
+                                fit: .cover,
                               ),
                             ),
                           ),
