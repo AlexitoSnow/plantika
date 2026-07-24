@@ -12,7 +12,7 @@ const List<CommunityPost> mockCommunityPosts = [
     authorAvatar: '🌺',
     timeAgo: 'Mira',
     contentText: '¿Mi monstera tiene hongos? Consejos pf, estoy estresada',
-    imageUrl: '$_source/hongos.jpeg',
+    imageUrl: '$_source/hongos.webp',
     likesCount: 10,
     commentsCount: 4,
     sharesCount: 4,
@@ -34,7 +34,7 @@ const List<CommunityPost> mockCommunityPosts = [
     timeAgo: 'Ayer',
     contentText:
         'Mi orquídea floreció por segunda vez este año!! No puedo creerlo 🌸✨',
-    imageUrl: '$_source/florecida.jpeg',
+    imageUrl: '$_source/florecida.webp',
     likesCount: 89,
     commentsCount: 21,
     sharesCount: 12,

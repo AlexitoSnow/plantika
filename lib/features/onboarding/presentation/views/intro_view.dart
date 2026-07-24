@@ -17,43 +17,43 @@ class _IntroViewState extends State<IntroView> {
 
   final List<_IntroPageData> _pages = [
     const _IntroPageData(
-      source: '$_source/test.gif',
+      source: '$_source/test.webp',
       title: 'Test de Planta',
       description:
           'Descubre tu planta ideal con un rápido quiz. Encuentra la compañera perfecta para tu estilo de vida.',
     ),
     const _IntroPageData(
-      source: '$_source/assistant.gif',
+      source: '$_source/assistant.webp',
       title: 'Asistente Inteligente',
       description:
           'Diagnostica enfermedades con fotos y resuelve tus dudas con nuestra IA experta en cuidado vegetal.',
     ),
     const _IntroPageData(
-      source: '$_source/garden.gif',
+      source: '$_source/garden.webp',
       title: 'Mi Jardín',
       description:
           'Lleva el inventario de tu colección y recibe recordatorios y detalles específicos de cada planta.',
     ),
     const _IntroPageData(
-      source: '$_source/catalog.gif',
+      source: '$_source/catalog.webp',
       title: 'Catálogo Local',
       description:
           'Explora especies de tu zona con recomendaciones basadas en el tiempo, dinero y paciencia que requieren.',
     ),
     const _IntroPageData(
-      source: '$_source/finder.gif',
+      source: '$_source/finder.webp',
       title: 'Localizador Inmersivo',
       description:
           'Visualiza cómo luciría una planta en tu espacio usando la cámara antes de decidirte a comprarla.',
     ),
     const _IntroPageData(
-      source: '$_source/market.gif',
+      source: '$_source/market.webp',
       title: 'Marketplace',
       description:
           'Encuentra tiendas locales e insumos cerca de ti, sin tener que salir de casa ni perder el tiempo.',
     ),
     const _IntroPageData(
-      source: '$_source/community.gif',
+      source: '$_source/community.webp',
       title: 'Comunidad',
       description:
           'Conecta, comparte ideas y aprende con otros amantes de la botánica en un espacio diseñado para humanos.',
@@ -93,7 +93,7 @@ class _IntroViewState extends State<IntroView> {
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
-    
+
     return Scaffold(
       backgroundColor: AppColors.surface,
       body: Stack(
@@ -117,12 +117,9 @@ class _IntroViewState extends State<IntroView> {
                     left: 0,
                     right: 0,
                     height: height * 0.6,
-                    child: Image.asset(
-                      page.source,
-                      fit: BoxFit.cover,
-                    ),
+                    child: Image.asset(page.source, fit: BoxFit.cover),
                   ),
-                  
+
                   // Top Gradient for Skip Button Legibility
                   Positioned(
                     top: 0,
@@ -188,7 +185,7 @@ class _IntroViewState extends State<IntroView> {
               );
             },
           ),
-          
+
           // 2. Skip Button
           SafeArea(
             child: Align(
@@ -216,7 +213,7 @@ class _IntroViewState extends State<IntroView> {
               ),
             ),
           ),
-          
+
           // 3. Static Bottom Controls (Indicators & Navigation)
           Positioned(
             left: 24,

@@ -24,7 +24,7 @@ const List<MarketProduct> mockMarketProducts = [
     rating: 4.7,
     shippingInfo: 'Envío gratis',
     badgeText: 'Venta directa',
-    imageUrl: '$_source/cactus.jpg',
+    imageUrl: '$_source/cactus.webp',
   ),
   MarketProduct(
     id: 'orquidea_lila',
@@ -34,7 +34,7 @@ const List<MarketProduct> mockMarketProducts = [
     rating: 5.0,
     shippingInfo: 'Envío \$4',
     badgeText: 'Comisión 10%',
-    imageUrl: '$_source/orquidea_lila.jpeg',
+    imageUrl: '$_source/orquidea_lila.webp',
   ),
   MarketProduct(
     id: 'pothos_dorado',
@@ -44,7 +44,7 @@ const List<MarketProduct> mockMarketProducts = [
     rating: 4.8,
     shippingInfo: 'Envío gratis',
     badgeText: 'Venta directa',
-    imageUrl: '$_source/pothos_dorado.jpg',
+    imageUrl: '$_source/pothos_dorado.webp',
   ),
   MarketProduct(
     id: 'fungicida_org',

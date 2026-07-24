@@ -45,7 +45,7 @@ class MockGardenRepository implements GardenRepository {
         id: 'orquidea',
         name: 'Doña quídea',
         scientificName: 'Phalaenopsis',
-        imageUrl: '${_source}orquidea.jpeg',
+        imageUrl: '${_source}orquidea.webp',
         healthPercentage: 85,
         lightRequirement: 'Luz filtrada',
         temperature: '22°C',
