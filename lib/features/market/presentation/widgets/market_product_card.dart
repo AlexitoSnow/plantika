@@ -14,6 +14,7 @@ class MarketProductCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final width = MediaQuery.sizeOf(context).width;
     return InkWell(
       onTap: onBuy,
       child: DecoratedBox(
@@ -23,32 +24,32 @@ class MarketProductCard extends StatelessWidget {
           border: Border.all(color: AppColors.primaryLightVariant, width: 1),
         ),
         child: Padding(
-          padding: const EdgeInsets.all(10),
+          padding: const .all(10),
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: .start,
+            mainAxisAlignment: .spaceBetween,
             children: [
-              // Emoji Image Box
               Center(
-                child: Text(
-                  product.imageEmoji,
-                  style: const TextStyle(fontSize: 48),
+                child: Image.asset(
+                  product.imageUrl,
+                  height: width * .4,
+                  width: width * .4,
                 ),
               ),
 
               // Details
               Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+                crossAxisAlignment: .start,
                 children: [
                   Text(
                     product.title,
                     style: const TextStyle(
-                      fontWeight: FontWeight.bold,
+                      fontWeight: .bold,
                       fontSize: 14,
                       color: AppColors.primaryDark,
                     ),
                     maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+                    overflow: .ellipsis,
                   ),
                   Text(
                     'por ${product.sellerName}',

@@ -4,7 +4,7 @@ class CommunityPost {
   final String authorAvatar;
   final String timeAgo;
   final String contentText;
-  final String? mediaEmoji;
+  final String? imageUrl;
   final int likesCount;
   final int commentsCount;
   final int sharesCount;
@@ -15,7 +15,7 @@ class CommunityPost {
     required this.authorAvatar,
     required this.timeAgo,
     required this.contentText,
-    this.mediaEmoji,
+    this.imageUrl,
     required this.likesCount,
     required this.commentsCount,
     required this.sharesCount,

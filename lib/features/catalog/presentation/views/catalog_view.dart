@@ -177,12 +177,9 @@ class CatalogView extends ConsumerWidget {
                     )
                   : viewMode == CatalogViewMode.list
                   ? ListView.separated(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 16,
-                        vertical: 8,
-                      ),
+                      padding: const .symmetric(horizontal: 16, vertical: 8),
                       itemCount: filteredPlants.length,
-                      separatorBuilder: (_, __) => const SizedBox(height: 12),
+                      separatorBuilder: (_, _) => const SizedBox(height: 12),
                       itemBuilder: (context, index) {
                         final plant = filteredPlants[index];
                         return PlantListTileItem(

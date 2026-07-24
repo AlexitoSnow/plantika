@@ -20,12 +20,31 @@ class GardenView extends ConsumerWidget {
         backgroundColor: AppColors.primaryDark,
         elevation: 0,
         scrolledUnderElevation: 0,
-        title: Text(
-          'Plantika',
-          style: TextStyle(
-            fontWeight: FontWeight.bold,
-            color: AppColors.onPrimary,
-          ),
+        title: Row(
+          spacing: 4.0,
+          children: [
+            const Text(
+              'Plantika',
+              style: TextStyle(fontWeight: .bold, color: AppColors.onPrimary),
+            ),
+            DecoratedBox(
+              decoration: BoxDecoration(
+                color: AppColors.primaryLight,
+                borderRadius: .circular(8),
+              ),
+              child: Padding(
+                padding: const .symmetric(horizontal: 6, vertical: 2),
+                child: const Text(
+                  'PREMIUM',
+                  style: TextStyle(
+                    fontSize: 10,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.primaryDark,
+                  ),
+                ),
+              ),
+            ),
+          ],
         ),
         centerTitle: false,
         actions: [
@@ -48,24 +67,23 @@ class GardenView extends ConsumerWidget {
           return Stack(
             children: [
               SingleChildScrollView(
-                padding: const EdgeInsets.only(bottom: 80),
+                padding: const .only(bottom: 80.0, top: 16.0),
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                  crossAxisAlignment: .start,
                   spacing: 16,
                   children: [
-
-
                     // Horizontal Plant Carousel
                     SizedBox(
                       height: 110,
                       child: ListView.builder(
-                        scrollDirection: Axis.horizontal,
-                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        scrollDirection: .horizontal,
+                        padding: const .symmetric(horizontal: 16),
                         itemCount: plants.length + 1,
                         itemBuilder: (context, index) {
                           if (index == plants.length) {
                             return AddPlantCard(
-                              onTap: () => context.push(AppRoutes.addCustomPlant),
+                              onTap: () =>
+                                  context.push(AppRoutes.addCustomPlant),
                             );
                           }
                           final plant = plants[index];
@@ -84,34 +102,35 @@ class GardenView extends ConsumerWidget {
 
                     // Selected Plant Detail Card
                     Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      padding: const .symmetric(horizontal: 16),
                       child: DecoratedBox(
                         decoration: BoxDecoration(
                           color: AppColors.surface,
-                          borderRadius: BorderRadius.circular(20),
+                          borderRadius: .circular(20),
                         ),
                         child: Padding(
-                          padding: const EdgeInsets.all(16),
+                          padding: const .all(16),
                           child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
+                            crossAxisAlignment: .start,
                             spacing: 16,
                             children: [
                               Row(
                                 spacing: 12,
                                 children: [
-                                  Text(
+                                  Image.asset(
                                     selectedPlant.imageUrl,
-                                    style: const TextStyle(fontSize: 40),
+                                    height: 64,
+                                    width: 64,
+                                    fit: .cover,
                                   ),
                                   Expanded(
                                     child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
+                                      crossAxisAlignment: .start,
                                       children: [
                                         Text(
                                           '${selectedPlant.name} (${selectedPlant.scientificName})',
                                           style: const TextStyle(
-                                            fontWeight: FontWeight.bold,
+                                            fontWeight: .bold,
                                             fontSize: 16,
                                             color: AppColors.primaryDark,
                                           ),
@@ -159,8 +178,6 @@ class GardenView extends ConsumerWidget {
                       ),
                     ),
 
-
-
                     // Quick Diagnostic Section
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -184,26 +201,8 @@ class GardenView extends ConsumerWidget {
               Positioned(
                 bottom: 16,
                 right: 16,
-                child: FloatingActionButton(
+                child: _AnimatedPremiumFAB(
                   onPressed: () => context.push(AppRoutes.bot),
-                  backgroundColor: AppColors.primaryLight,
-                  elevation: 4,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(30),
-                    side: const BorderSide(
-                      color: AppColors.primaryDark,
-                      width: 2,
-                    ),
-                  ),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(24),
-                    child: Image.asset(
-                      'assets/icons/icon.png',
-                      width: 32,
-                      height: 32,
-                      fit: BoxFit.cover,
-                    ),
-                  ),
                 ),
               ),
             ],
@@ -211,6 +210,89 @@ class GardenView extends ConsumerWidget {
         },
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (err, stack) => Center(child: Text('Error: $err')),
+      ),
+    );
+  }
+}
+
+class _AnimatedPremiumFAB extends StatefulWidget {
+  const _AnimatedPremiumFAB({required this.onPressed});
+  final VoidCallback onPressed;
+
+  @override
+  State<_AnimatedPremiumFAB> createState() => _AnimatedPremiumFABState();
+}
+
+class _AnimatedPremiumFABState extends State<_AnimatedPremiumFAB>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(seconds: 2),
+    )..repeat();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: widget.onPressed,
+      child: AnimatedBuilder(
+        animation: _controller,
+        builder: (context, child) {
+          return Container(
+            width: 70,
+            height: 70,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.greenAccent.withOpacity(0.6),
+                  blurRadius: 15,
+                  spreadRadius: 2,
+                ),
+              ],
+              gradient: SweepGradient(
+                colors: const [
+                  Colors.transparent,
+                  Colors.greenAccent,
+                  Colors.transparent,
+                ],
+                stops: const [0.0, 0.5, 1.0],
+                transform: GradientRotation(
+                  _controller.value * 2 * 3.1415926535,
+                ),
+              ),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(4.0),
+              child: Container(
+                decoration: const BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: AppColors.primaryLight,
+                ),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(35),
+                  child: Image.asset(
+                    'assets/icons/icon.png',
+                    width: 32,
+                    height: 32,
+                    fit: BoxFit.cover,
+                  ),
+                ),
+              ),
+            ),
+          );
+        },
       ),
     );
   }

@@ -3,10 +3,7 @@ import 'package:plantika/core/themes/app_theme.dart';
 import 'package:plantika/features/community/domain/domain.dart';
 
 class PostCard extends StatelessWidget {
-  const PostCard({
-    required this.post,
-    super.key,
-  });
+  const PostCard({required this.post, super.key});
 
   final CommunityPost post;
 
@@ -15,19 +12,21 @@ class PostCard extends StatelessWidget {
     return DecoratedBox(
       decoration: BoxDecoration(
         color: AppColors.surface,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: .circular(20),
       ),
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const .all(16),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: .start,
           spacing: 12,
           children: [
             // Author Header
             Row(
               children: [
                 CircleAvatar(
-                  backgroundColor: AppColors.primaryLight.withValues(alpha: 0.4),
+                  backgroundColor: AppColors.primaryLight.withValues(
+                    alpha: 0.4,
+                  ),
                   radius: 20,
                   child: Text(
                     post.authorAvatar,
@@ -37,12 +36,12 @@ class PostCard extends StatelessWidget {
                 const SizedBox(width: 10),
                 Expanded(
                   child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                    crossAxisAlignment: .start,
                     children: [
                       Text(
                         post.authorName,
                         style: const TextStyle(
-                          fontWeight: FontWeight.bold,
+                          fontWeight: .bold,
                           fontSize: 15,
                           color: AppColors.primaryDark,
                         ),
@@ -57,10 +56,7 @@ class PostCard extends StatelessWidget {
                     ],
                   ),
                 ),
-                const Icon(
-                  Icons.more_horiz,
-                  color: Colors.grey,
-                ),
+                const Icon(Icons.more_horiz, color: Colors.grey),
               ],
             ),
 
@@ -75,20 +71,22 @@ class PostCard extends StatelessWidget {
             ),
 
             // Optional Media Container
-            if (post.mediaEmoji != null) ...[
+            if (post.imageUrl != null) ...[
               ClipRRect(
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: .circular(16),
                 child: DecoratedBox(
                   decoration: BoxDecoration(
                     color: AppColors.background.withValues(alpha: 0.5),
                   ),
                   child: SizedBox(
-                    width: double.infinity,
-                    height: 120,
+                    width: .infinity,
+                    height: 200,
                     child: Center(
-                      child: Text(
-                        post.mediaEmoji!,
-                        style: const TextStyle(fontSize: 56),
+                      child: Image.asset(
+                        post.imageUrl!,
+                        fit: .contain,
+                        width: .infinity,
+                        height: 200,
                       ),
                     ),
                   ),
@@ -124,10 +122,7 @@ class PostCard extends StatelessWidget {
 }
 
 class _PostActionMetric extends StatelessWidget {
-  const _PostActionMetric({
-    required this.icon,
-    required this.count,
-  });
+  const _PostActionMetric({required this.icon, required this.count});
 
   final IconData icon;
   final int count;
@@ -137,11 +132,7 @@ class _PostActionMetric extends StatelessWidget {
     return Row(
       spacing: 6,
       children: [
-        Icon(
-          icon,
-          size: 18,
-          color: Colors.grey[600],
-        ),
+        Icon(icon, size: 18, color: Colors.grey[600]),
         Text(
           '$count',
           style: TextStyle(

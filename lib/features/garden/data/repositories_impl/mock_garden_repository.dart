@@ -1,14 +1,16 @@
 import 'package:plantika/features/garden/domain/domain.dart';
 
 class MockGardenRepository implements GardenRepository {
+  static const _source = 'assets/plants/';
+
   @override
   Future<List<Plant>> getMyPlants() async {
     return const [
       Plant(
         id: 'pilea',
-        name: 'Pilea',
+        name: 'Pily',
         scientificName: 'Planta del Dinero chino',
-        imageUrl: '🌱',
+        imageUrl: '${_source}pilea.webp',
         healthPercentage: 71,
         lightRequirement: 'Luz indirecta brillante',
         temperature: '32°C',
@@ -24,9 +26,9 @@ class MockGardenRepository implements GardenRepository {
       ),
       Plant(
         id: 'monstera',
-        name: 'Monstera',
+        name: 'La monstruosa',
         scientificName: 'Monstera Deliciosa',
-        imageUrl: '🌿',
+        imageUrl: '${_source}monstera.webp',
         healthPercentage: 90,
         lightRequirement: 'Luz media indirecta',
         temperature: '25°C',
@@ -41,9 +43,9 @@ class MockGardenRepository implements GardenRepository {
       ),
       Plant(
         id: 'orquidea',
-        name: 'Orquídea',
+        name: 'Doña quídea',
         scientificName: 'Phalaenopsis',
-        imageUrl: '🌸',
+        imageUrl: '${_source}orquidea.webp',
         healthPercentage: 85,
         lightRequirement: 'Luz filtrada',
         temperature: '22°C',

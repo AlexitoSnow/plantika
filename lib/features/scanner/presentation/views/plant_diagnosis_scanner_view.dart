@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:plantika/core/router/app_routes.dart';
 import 'package:plantika/core/themes/app_theme.dart';
 import 'package:plantika/features/market/presentation/providers/market_provider.dart';
+import 'package:plantika/features/scanner/presentation/widgets/widgets.dart';
 
 class PlantDiagnosisScannerView extends StatefulWidget {
   const PlantDiagnosisScannerView({super.key});
@@ -14,8 +15,7 @@ class PlantDiagnosisScannerView extends StatefulWidget {
       _PlantDiagnosisScannerViewState();
 }
 
-class _PlantDiagnosisScannerViewState
-    extends State<PlantDiagnosisScannerView> {
+class _PlantDiagnosisScannerViewState extends State<PlantDiagnosisScannerView> {
   CameraController? _cameraController;
   bool _isAnalyzing = false;
   bool _isSuccess = false;
@@ -32,8 +32,9 @@ class _PlantDiagnosisScannerViewState
       final cameras = await availableCameras();
       if (cameras.isNotEmpty) {
         _cameraController = CameraController(
-          cameras.first,
-          ResolutionPreset.medium,
+          cameras.last,
+          .medium,
+          enableAudio: false,
         );
         await _cameraController!.initialize();
         if (mounted) {
@@ -89,91 +90,16 @@ class _PlantDiagnosisScannerViewState
       ),
       body: Column(
         children: [
-
           Expanded(
             child: SingleChildScrollView(
               padding: const EdgeInsets.all(16),
               child: Column(
                 spacing: 20,
                 children: [
-                  // Camera Box / Preview
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(24),
-                    child: DecoratedBox(
-                      decoration: const BoxDecoration(
-                        color: AppColors.primaryDark,
-                      ),
-                      child: SizedBox(
-                        width: double.infinity,
-                        height: 320,
-                        child: Stack(
-                          alignment: Alignment.center,
-                          children: [
-                            if (_cameraInitialized &&
-                                _cameraController != null &&
-                                _cameraController!.value.isInitialized)
-                              CameraPreview(_cameraController!)
-                            else
-                              const Center(
-                                child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  spacing: 8,
-                                  children: [
-                                    Text('🍃', style: TextStyle(fontSize: 64)),
-                                    Text(
-                                      'Apunta a la hoja de tu planta',
-                                      style: TextStyle(
-                                        color: AppColors.onPrimary,
-                                        fontSize: 14,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-
-                            // Overlay Box
-                            Container(
-                              width: 220,
-                              height: 220,
-                              decoration: BoxDecoration(
-                                border: Border.all(
-                                  color: AppColors.primaryLight,
-                                  width: 3,
-                                ),
-                                borderRadius: BorderRadius.circular(20),
-                              ),
-                            ),
-
-                            if (_isAnalyzing)
-                              DecoratedBox(
-                                decoration: BoxDecoration(
-                                  color: Colors.black54,
-                                  borderRadius: BorderRadius.circular(24),
-                                ),
-                                child: const SizedBox.expand(
-                                  child: Column(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    spacing: 16,
-                                    children: [
-                                      CircularProgressIndicator(
-                                        color: AppColors.primaryLight,
-                                      ),
-                                      Text(
-                                        'Analizando hojas...',
-                                        style: TextStyle(
-                                          color: Colors.white,
-                                          fontWeight: FontWeight.bold,
-                                          fontSize: 16,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                          ],
-                        ),
-                      ),
-                    ),
+                  CameraBox(
+                    cameraInitialized: _cameraInitialized,
+                    cameraController: _cameraController,
+                    isAnalyzing: _isAnalyzing,
                   ),
 
                   // Action Button
@@ -200,10 +126,7 @@ class _PlantDiagnosisScannerViewState
                       decoration: BoxDecoration(
                         color: AppColors.surface,
                         borderRadius: BorderRadius.circular(24),
-                        border: Border.all(
-                          color: Colors.amber,
-                          width: 2,
-                        ),
+                        border: Border.all(color: Colors.amber, width: 2),
                       ),
                       child: Padding(
                         padding: const EdgeInsets.all(20),
@@ -242,7 +165,8 @@ class _PlantDiagnosisScannerViewState
                               width: double.infinity,
                               height: 44,
                               child: OutlinedButton(
-                                onPressed: () => setState(() => _isSuccess = false),
+                                onPressed: () =>
+                                    setState(() => _isSuccess = false),
                                 child: const Text('Escanear otra hoja'),
                               ),
                             ),
@@ -253,7 +177,7 @@ class _PlantDiagnosisScannerViewState
 
                     // Cross-feature Integration: Recommended Products Section
                     Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                      crossAxisAlignment: .start,
                       spacing: 12,
                       children: [
                         const Text(
@@ -265,11 +189,11 @@ class _PlantDiagnosisScannerViewState
                           ),
                         ),
                         SizedBox(
-                          height: 150,
+                          height: 200,
                           child: ListView.separated(
                             scrollDirection: Axis.horizontal,
                             itemCount: 3,
-                            separatorBuilder: (_, __) =>
+                            separatorBuilder: (_, _) =>
                                 const SizedBox(width: 12),
                             itemBuilder: (context, index) {
                               final product = mockMarketProducts[index + 3];
@@ -281,30 +205,29 @@ class _PlantDiagnosisScannerViewState
                                 child: DecoratedBox(
                                   decoration: BoxDecoration(
                                     color: AppColors.surface,
-                                    borderRadius: BorderRadius.circular(16),
+                                    borderRadius: .circular(16),
                                   ),
                                   child: SizedBox(
-                                    width: 130,
+                                    width: 150,
                                     child: Padding(
-                                      padding: const EdgeInsets.all(12),
+                                      padding: const .all(12.0),
                                       child: Column(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
+                                        mainAxisSize: .min,
                                         children: [
-                                          Text(
-                                            product.imageEmoji,
-                                            style:
-                                                const TextStyle(fontSize: 36),
+                                          Image.asset(
+                                            product.imageUrl,
+                                            fit: .contain,
                                           ),
                                           Column(
+                                            mainAxisSize: .min,
                                             children: [
                                               Text(
                                                 product.title,
                                                 maxLines: 1,
-                                                overflow: TextOverflow.ellipsis,
+                                                overflow: .ellipsis,
                                                 style: const TextStyle(
                                                   fontSize: 12,
-                                                  fontWeight: FontWeight.bold,
+                                                  fontWeight: .bold,
                                                   color: AppColors.primaryDark,
                                                 ),
                                               ),
@@ -312,7 +235,7 @@ class _PlantDiagnosisScannerViewState
                                                 '\$${product.price.toStringAsFixed(0)}',
                                                 style: const TextStyle(
                                                   fontSize: 13,
-                                                  fontWeight: FontWeight.bold,
+                                                  fontWeight: .bold,
                                                   color: AppColors.primaryDark,
                                                 ),
                                               ),
