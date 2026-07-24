@@ -34,10 +34,7 @@ class PlantCard extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           spacing: 4,
           children: [
-            Text(
-              plant.imageUrl,
-              style: const TextStyle(fontSize: 28),
-            ),
+            Image.asset(plant.imageUrl, height: 40, width: 40, fit: .cover),
             Text(
               plant.name,
               style: TextStyle(
@@ -57,10 +54,7 @@ class PlantCard extends StatelessWidget {
 }
 
 class AddPlantCard extends StatelessWidget {
-  const AddPlantCard({
-    required this.onTap,
-    super.key,
-  });
+  const AddPlantCard({required this.onTap, super.key});
 
   final VoidCallback onTap;
 

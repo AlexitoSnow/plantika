@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:plantika/core/router/app_routes.dart';
 import 'package:plantika/core/themes/app_theme.dart';
+import 'package:plantika/core/widgets/bouncing_plantika.dart';
 import 'package:plantika/features/onboarding/presentation/providers/quiz_provider.dart';
 
 class QuizResultView extends ConsumerWidget {
@@ -16,21 +17,29 @@ class QuizResultView extends ConsumerWidget {
       backgroundColor: AppColors.background,
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.all(24),
           child: Column(
-            spacing: 16,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Text('🌴', style: TextStyle(fontSize: 80)),
+              const SizedBox(height: 12),
+              const Center(child: BouncingPlantika(size: 120)),
+              const SizedBox(height: 24),
 
               // Result Card
-              DecoratedBox(
+              Container(
                 decoration: BoxDecoration(
                   color: AppColors.surface,
-                  borderRadius: BorderRadius.circular(24),
-                  border: Border.all(color: AppColors.primaryDark, width: 2),
+                  borderRadius: BorderRadius.circular(40),
+                  boxShadow: [
+                    BoxShadow(
+                      color: AppColors.primaryDark.withOpacity(0.05),
+                      blurRadius: 24,
+                      offset: const Offset(0, 12),
+                    ),
+                  ],
                 ),
                 child: const Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 24, vertical: 24),
+                  padding: EdgeInsets.symmetric(horizontal: 24, vertical: 32),
                   child: Column(
                     children: [
                       Text(
@@ -38,44 +47,50 @@ class QuizResultView extends ConsumerWidget {
                         style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.bold,
-                          color: Colors.grey,
-                          letterSpacing: 1.2,
+                          color: AppColors.primaryDark,
+                          letterSpacing: 1.5,
                         ),
                       ),
-                      SizedBox(height: 8),
+                      SizedBox(height: 12),
                       Text(
                         'Monstera\nDeliciosa',
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontSize: 32,
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w900,
                           color: AppColors.primaryDark,
                           height: 1.1,
                         ),
                       ),
-                      SizedBox(height: 12),
+                      SizedBox(height: 16),
                       Text(
                         '¡Esta es tu planta ideal! ¿Te gustaría adoptarla para empezar tu jardín?',
                         textAlign: TextAlign.center,
                         style: TextStyle(
-                          fontSize: 13,
+                          fontSize: 14,
                           color: Colors.grey,
+                          fontWeight: FontWeight.w500,
                         ),
                       ),
                     ],
                   ),
                 ),
               ),
+              const SizedBox(height: 24),
 
               // Summary Answers List
               Expanded(
-                child: DecoratedBox(
+                child: Container(
                   decoration: BoxDecoration(
-                    color: AppColors.primaryLightVariant.withValues(alpha: 0.3),
-                    borderRadius: BorderRadius.circular(20),
+                    color: AppColors.surface,
+                    borderRadius: BorderRadius.circular(32),
+                    border: Border.all(
+                      color: AppColors.primaryLightVariant,
+                      width: 2,
+                    ),
                   ),
                   child: Padding(
-                    padding: const EdgeInsets.all(16),
+                    padding: const EdgeInsets.all(20),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -85,15 +100,15 @@ class QuizResultView extends ConsumerWidget {
                             fontSize: 12,
                             fontWeight: FontWeight.bold,
                             color: AppColors.primaryDark,
-                            letterSpacing: 1.1,
+                            letterSpacing: 1.2,
                           ),
                         ),
-                        const SizedBox(height: 12),
+                        const SizedBox(height: 16),
                         Expanded(
                           child: ListView.separated(
                             itemCount: quizQuestions.length,
-                            separatorBuilder: (_, __) => const Divider(
-                              height: 16,
+                            separatorBuilder: (_, _) => const Divider(
+                              height: 24,
                               color: AppColors.primaryLightVariant,
                             ),
                             itemBuilder: (context, index) {
@@ -102,23 +117,27 @@ class QuizResultView extends ConsumerWidget {
 
                               return Row(
                                 children: [
-                                  Text(q.icon, style: const TextStyle(fontSize: 16)),
-                                  const SizedBox(width: 8),
+                                  Text(
+                                    q.icon,
+                                    style: const TextStyle(fontSize: 20),
+                                  ),
+                                  const SizedBox(width: 12),
                                   Expanded(
                                     child: Text(
                                       q.title,
                                       style: const TextStyle(
-                                        fontSize: 12,
+                                        fontSize: 13,
+                                        fontWeight: FontWeight.w600,
                                         color: Colors.grey,
                                       ),
                                     ),
                                   ),
-                                  const SizedBox(width: 8),
+                                  const SizedBox(width: 12),
                                   Text(
                                     answer,
                                     style: const TextStyle(
                                       fontWeight: FontWeight.bold,
-                                      fontSize: 13,
+                                      fontSize: 14,
                                       color: AppColors.primaryDark,
                                     ),
                                   ),
@@ -132,47 +151,61 @@ class QuizResultView extends ConsumerWidget {
                   ),
                 ),
               ),
+              const SizedBox(height: 24),
 
               // Action Buttons Row/Column
               Column(
-                spacing: 8,
+                spacing: 12,
                 children: [
                   SizedBox(
                     width: double.infinity,
-                    height: 48,
+                    height: 56,
                     child: ElevatedButton.icon(
                       onPressed: () {
-                        // Navigate to marketplace and set search/filter (using context.go / shell navigation)
-                        // Market tab is index 3 or path AppRoutes.market
-                        // We will also pass the recommended plant name in search query if implemented, 
-                        // or simply push the market view.
                         context.go(AppRoutes.market);
                       },
-                      icon: const Icon(Icons.shopping_bag_outlined),
+                      icon: const Icon(Icons.shopping_bag_outlined, size: 22),
                       label: const Text(
                         'Buscar en el Mercado',
-                        style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
+                        style: TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.bold,
+                          letterSpacing: 1.1,
+                        ),
+                      ),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: AppColors.primaryDark,
+                        foregroundColor: AppColors.onPrimary,
+                        elevation: 6,
+                        shadowColor: AppColors.primaryDark.withOpacity(0.3),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(30),
+                        ),
                       ),
                     ),
                   ),
                   SizedBox(
                     width: double.infinity,
-                    height: 44,
+                    height: 56,
                     child: OutlinedButton(
-                      onPressed: () => context.push(
-                        AppRoutes.initialSetup,
-                        extra: true,
-                      ),
+                      onPressed: () =>
+                          context.push(AppRoutes.initialSetup, extra: true),
                       style: OutlinedButton.styleFrom(
                         foregroundColor: AppColors.primaryDark,
-                        side: const BorderSide(color: AppColors.primaryLight, width: 1.5),
+                        side: const BorderSide(
+                          color: AppColors.primaryDark,
+                          width: 2,
+                        ),
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(24),
+                          borderRadius: BorderRadius.circular(30),
                         ),
                       ),
                       child: const Text(
                         'Explorar la app primero',
-                        style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
+                        style: TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                     ),
                   ),

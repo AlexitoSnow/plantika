@@ -3,6 +3,8 @@ import 'package:plantika/features/market/domain/domain.dart';
 
 part 'market_provider.g.dart';
 
+const _source = 'assets/plants/';
+
 const List<MarketProduct> mockMarketProducts = [
   MarketProduct(
     id: 'monstera_albo',
@@ -12,7 +14,7 @@ const List<MarketProduct> mockMarketProducts = [
     rating: 4.9,
     shippingInfo: 'Envío \$3',
     badgeText: 'Comisión 8%',
-    imageEmoji: '🪴',
+    imageUrl: '$_source/monstera_albo.webp',
   ),
   MarketProduct(
     id: 'cactus_set',
@@ -22,7 +24,7 @@ const List<MarketProduct> mockMarketProducts = [
     rating: 4.7,
     shippingInfo: 'Envío gratis',
     badgeText: 'Venta directa',
-    imageEmoji: '🌵',
+    imageUrl: '$_source/cactus.jpg',
   ),
   MarketProduct(
     id: 'orquidea_lila',
@@ -32,7 +34,7 @@ const List<MarketProduct> mockMarketProducts = [
     rating: 5.0,
     shippingInfo: 'Envío \$4',
     badgeText: 'Comisión 10%',
-    imageEmoji: '🌸',
+    imageUrl: '$_source/orquidea_lila.jpeg',
   ),
   MarketProduct(
     id: 'pothos_dorado',
@@ -42,7 +44,7 @@ const List<MarketProduct> mockMarketProducts = [
     rating: 4.8,
     shippingInfo: 'Envío gratis',
     badgeText: 'Venta directa',
-    imageEmoji: '🌿',
+    imageUrl: '$_source/pothos_dorado.jpg',
   ),
   MarketProduct(
     id: 'fungicida_org',
@@ -52,7 +54,7 @@ const List<MarketProduct> mockMarketProducts = [
     rating: 4.9,
     shippingInfo: 'Envío \$2',
     badgeText: 'Tratamiento',
-    imageEmoji: '🧪',
+    imageUrl: '$_source/fungicida_organico.webp',
   ),
   MarketProduct(
     id: 'tierra_prep',
@@ -62,7 +64,7 @@ const List<MarketProduct> mockMarketProducts = [
     rating: 4.8,
     shippingInfo: 'Envío gratis',
     badgeText: 'Nutrición',
-    imageEmoji: '🪴',
+    imageUrl: '$_source/tierra_preparada.webp',
   ),
 ];
 

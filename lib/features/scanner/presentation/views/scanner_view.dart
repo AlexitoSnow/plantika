@@ -1,3 +1,4 @@
+import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -6,11 +7,47 @@ import 'package:plantika/features/scanner/domain/domain.dart';
 import 'package:plantika/features/scanner/presentation/providers/scanner_provider.dart';
 import 'package:plantika/features/scanner/presentation/widgets/widgets.dart';
 
-class ScannerView extends ConsumerWidget {
+class ScannerView extends ConsumerStatefulWidget {
   const ScannerView({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<ScannerView> createState() => _ScannerViewState();
+}
+
+class _ScannerViewState extends ConsumerState<ScannerView> {
+  bool _cameraInitialized = false;
+  CameraController? _cameraController;
+  bool isAnalyzing = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _initCamera();
+  }
+
+  Future<void> _initCamera() async {
+    try {
+      final cameras = await availableCameras();
+      if (cameras.isNotEmpty) {
+        _cameraController = CameraController(
+          cameras.last,
+          .medium,
+          enableAudio: false,
+        );
+        await _cameraController!.initialize();
+        if (mounted) {
+          setState(() {
+            _cameraInitialized = true;
+          });
+        }
+      }
+    } catch (_) {
+      // Fallback if web/environment camera is unavailable
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final state = ref.watch(scannerProvider);
     final notifier = ref.read(scannerProvider.notifier);
 
@@ -32,19 +69,23 @@ class ScannerView extends ConsumerWidget {
       ),
       body: SingleChildScrollView(
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: .start,
           spacing: 16,
           children: [
             const SizedBox(height: 8),
             // Content Area
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
+              padding: const .symmetric(horizontal: 16),
               child: Column(
                 spacing: 16,
                 children: [
-                  // Camera Box Container
-                  ScanCameraBox(state: state),
-
+                  CameraBox(
+                    cameraInitialized: _cameraInitialized,
+                    cameraController: _cameraController,
+                    isAnalyzing: isAnalyzing,
+                    title: 'Busca un lugar para escanear',
+                    analyzeTitle: 'Analizando la zona...',
+                  ),
                   // Target Plant Info Box
                   DecoratedBox(
                     decoration: BoxDecoration(
@@ -56,10 +97,7 @@ class ScannerView extends ConsumerWidget {
                       child: Row(
                         spacing: 12,
                         children: [
-                          const Text(
-                            '🌵',
-                            style: TextStyle(fontSize: 36),
-                          ),
+                          const Text('🌵', style: TextStyle(fontSize: 36)),
                           Expanded(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -135,8 +173,9 @@ class ScannerView extends ConsumerWidget {
                       child: ElevatedButton(
                         onPressed: null,
                         style: ElevatedButton.styleFrom(
-                          backgroundColor:
-                              AppColors.primaryMedium.withValues(alpha: 0.6),
+                          backgroundColor: AppColors.primaryMedium.withValues(
+                            alpha: 0.6,
+                          ),
                         ),
                         child: const Text(
                           'Escaneando zona...',

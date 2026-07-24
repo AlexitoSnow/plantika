@@ -31,17 +31,14 @@ class NotificationsScreen extends ConsumerWidget {
         actions: [
           IconButton(
             onPressed: () => context.push(AppRoutes.initialSetup),
-            icon: const Icon(
-              Icons.settings,
-              color: AppColors.onPrimary,
-            ),
+            icon: const Icon(Icons.settings, color: AppColors.onPrimary),
           ),
         ],
       ),
       body: ListView.separated(
         padding: const EdgeInsets.all(16),
         itemCount: list.length,
-        separatorBuilder: (_, __) => const SizedBox(height: 12),
+        separatorBuilder: (_, _) => const SizedBox(height: 12),
         itemBuilder: (context, index) {
           final item = list[index];
 

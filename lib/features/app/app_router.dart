@@ -20,8 +20,12 @@ import 'package:plantika/features/settings/settings.dart';
 import 'main_navigation_shell.dart';
 
 final appRouter = GoRouter(
-  initialLocation: AppRoutes.welcome,
+  initialLocation: AppRoutes.intro,
   routes: [
+    GoRoute(
+      path: AppRoutes.intro,
+      builder: (context, state) => const IntroView(),
+    ),
     GoRoute(
       path: AppRoutes.welcome,
       builder: (context, state) => const WelcomeView(),
@@ -55,7 +59,8 @@ final appRouter = GoRouter(
     GoRoute(
       path: '${AppRoutes.catalogDetail}/:id',
       builder: (context, state) {
-        final plant = state.extra as CatalogPlant? ??
+        final plant =
+            state.extra as CatalogPlant? ??
             mockCatalogPlants.firstWhere(
               (p) => p.id == state.pathParameters['id'],
               orElse: () => mockCatalogPlants.first,
@@ -66,7 +71,8 @@ final appRouter = GoRouter(
     GoRoute(
       path: AppRoutes.checkout,
       builder: (context, state) {
-        final product = state.extra as MarketProduct? ?? mockMarketProducts.first;
+        final product =
+            state.extra as MarketProduct? ?? mockMarketProducts.first;
         return CheckoutView(product: product);
       },
     ),
@@ -133,10 +139,7 @@ final appRouter = GoRouter(
         ),
       ],
     ),
-    GoRoute(
-      path: AppRoutes.bot,
-      builder: (context, state) => const BotView(),
-    ),
+    GoRoute(path: AppRoutes.bot, builder: (context, state) => const BotView()),
     GoRoute(
       path: AppRoutes.scanner,
       builder: (context, state) => const ScannerView(),

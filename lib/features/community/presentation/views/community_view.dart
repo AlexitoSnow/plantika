@@ -22,7 +22,7 @@ class CommunityView extends ConsumerWidget {
             DecoratedBox(
               decoration: const BoxDecoration(color: AppColors.primaryDark),
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
+                padding: const .fromLTRB(16, 16, 16, 16),
                 child: Row(
                   children: const [
                     Text(
@@ -30,7 +30,7 @@ class CommunityView extends ConsumerWidget {
                       style: TextStyle(
                         color: AppColors.onPrimary,
                         fontSize: 22,
-                        fontWeight: FontWeight.bold,
+                        fontWeight: .bold,
                       ),
                     ),
                   ],
@@ -43,7 +43,7 @@ class CommunityView extends ConsumerWidget {
               child: ListView.separated(
                 padding: const EdgeInsets.all(16),
                 itemCount: posts.length,
-                separatorBuilder: (_, __) => const SizedBox(height: 16),
+                separatorBuilder: (_, _) => const SizedBox(height: 16),
                 itemBuilder: (context, index) {
                   return PostCard(post: posts[index]);
                 },

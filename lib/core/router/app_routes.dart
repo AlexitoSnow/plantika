@@ -1,4 +1,5 @@
 abstract final class AppRoutes {
+  static const String intro = '/intro';
   static const String welcome = '/welcome';
   static const String nameInput = '/name-input';
   static const String quiz = '/quiz';
@@ -18,4 +19,5 @@ abstract final class AppRoutes {
   static const String diagnosisScanner = '/diagnosis-scanner';
   static const String notifications = '/notifications';
   static const String settings = '/settings';
+  static const String premiumBenefits = '/premium-benefits';
 }

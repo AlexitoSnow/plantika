@@ -32,7 +32,7 @@ void main() {
       rating: 4.9,
       shippingInfo: 'Envío \$3',
       badgeText: 'Comisión 8%',
-      imageEmoji: '🪴',
+      imageUrl: '🪴',
     );
 
     await tester.pumpWidget(
@@ -100,7 +100,9 @@ void main() {
 
       // Update profile as NameInputScreen does
       container.read(profileProvider.notifier).updateName('Carlos García');
-      container.read(profileProvider.notifier).updateEmail('carlos@plantika.com');
+      container
+          .read(profileProvider.notifier)
+          .updateEmail('carlos@plantika.com');
 
       // Build SettingsView with the same ProviderContainer
       await tester.pumpWidget(

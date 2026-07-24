@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:plantika/core/router/app_routes.dart';
 import 'package:plantika/core/themes/app_theme.dart';
+import 'package:plantika/core/widgets/bouncing_plantika.dart';
 
 class WelcomeView extends StatelessWidget {
   const WelcomeView({super.key});
@@ -14,6 +15,7 @@ class WelcomeView extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Align(
                 alignment: Alignment.topRight,
@@ -25,21 +27,33 @@ class WelcomeView extends StatelessWidget {
                       color: Colors.grey,
                       fontWeight: FontWeight.bold,
                       fontSize: 12,
+                      letterSpacing: 1.1,
                     ),
                   ),
                 ),
               ),
-              const SizedBox(height: 12),
+              const Spacer(flex: 1),
+
+              // Mascot / App Logo
+              const Center(child: BouncingPlantika(size: 160)),
+
+              const Spacer(flex: 1),
 
               // Title Card
-              DecoratedBox(
+              Container(
                 decoration: BoxDecoration(
                   color: AppColors.surface,
-                  borderRadius: BorderRadius.circular(24),
-                  border: Border.all(color: AppColors.primaryDark, width: 2),
+                  borderRadius: BorderRadius.circular(40),
+                  boxShadow: [
+                    BoxShadow(
+                      color: AppColors.primaryDark.withOpacity(0.05),
+                      blurRadius: 24,
+                      offset: const Offset(0, 12),
+                    ),
+                  ],
                 ),
                 child: const Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 24, vertical: 28),
+                  padding: EdgeInsets.symmetric(horizontal: 24, vertical: 40),
                   child: Column(
                     children: [
                       Text(
@@ -51,83 +65,85 @@ class WelcomeView extends StatelessWidget {
                           letterSpacing: 1.2,
                         ),
                       ),
-                      SizedBox(height: 8),
+                      SizedBox(height: 12),
                       Text(
                         'Bienvenido a\nPlantika',
                         textAlign: TextAlign.center,
                         style: TextStyle(
-                          fontSize: 32,
-                          fontWeight: FontWeight.bold,
+                          fontSize: 36,
+                          fontWeight: FontWeight.w900,
                           color: AppColors.primaryDark,
                           height: 1.1,
                         ),
                       ),
-                      SizedBox(height: 12),
+                      SizedBox(height: 16),
                       Text(
-                        'Cuida, descubre y conecta con tus plantas 🌿',
+                        'Cuida, descubre y conecta con tus plantas',
                         textAlign: TextAlign.center,
-                        style: TextStyle(fontSize: 13, color: Colors.grey),
+                        style: TextStyle(
+                          fontSize: 14,
+                          color: Colors.grey,
+                          fontWeight: FontWeight.w500,
+                        ),
                       ),
                     ],
                   ),
                 ),
               ),
 
-              const Spacer(),
-
-              // Mascot / App Logo
-              ClipRRect(
-                borderRadius: BorderRadius.circular(24),
-                child: Image.asset(
-                  'assets/icons/icon.png',
-                  width: 100,
-                  height: 100,
-                  fit: BoxFit.cover,
-                ),
-              ),
-
-              const Spacer(),
+              const Spacer(flex: 2),
 
               const Text(
                 '¿Cómo quieres empezar?',
+                textAlign: TextAlign.center,
                 style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                  fontSize: 16,
+                  fontWeight: FontWeight.w900,
+                  fontSize: 18,
                   color: AppColors.primaryDark,
                 ),
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 24),
 
               // Primary Choice Buttons
               SizedBox(
                 width: double.infinity,
-                height: 54,
-                child: ElevatedButton.icon(
-                  onPressed: () => context.push(
-                    AppRoutes.nameInput,
-                    extra: AppRoutes.quiz,
+                height: 60,
+                child: ElevatedButton(
+                  onPressed: () =>
+                      context.push(AppRoutes.nameInput, extra: AppRoutes.quiz),
+                  style: ElevatedButton.styleFrom(
+                    elevation: 6,
+                    shadowColor: AppColors.primaryDark.withOpacity(0.3),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(30),
+                    ),
                   ),
-                  icon: const Text('🌱', style: TextStyle(fontSize: 18)),
-                  label: const Text(
+                  child: const Text(
                     'Primera vez',
                     style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                   ),
                 ),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 16),
 
               SizedBox(
-                width: double.infinity,
-                height: 54,
-                child: OutlinedButton.icon(
+                width: .infinity,
+                height: 60,
+                child: OutlinedButton(
                   onPressed: () => context.push(
                     AppRoutes.nameInput,
                     extra: AppRoutes.addCustomPlant,
                   ),
-                  icon: const Text('🍁', style: TextStyle(fontSize: 18)),
-                  label: const Text(
+                  style: OutlinedButton.styleFrom(
+                    side: const BorderSide(
+                      color: AppColors.primaryDark,
+                      width: 2,
+                    ),
+                    shape: RoundedRectangleBorder(borderRadius: .circular(30)),
+                  ),
+                  child: const Text(
                     'Ya tengo planta',
-                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                    style: TextStyle(fontSize: 16, fontWeight: .bold),
                   ),
                 ),
               ),

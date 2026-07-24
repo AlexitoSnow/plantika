@@ -4,10 +4,7 @@ import 'package:plantika/core/themes/app_theme.dart';
 import 'package:plantika/features/scanner/domain/domain.dart';
 
 class ScanCameraBox extends StatefulWidget {
-  const ScanCameraBox({
-    required this.state,
-    super.key,
-  });
+  const ScanCameraBox({required this.state, super.key});
 
   final ScanState state;
 
@@ -39,15 +36,11 @@ class _ScanCameraBoxState extends State<ScanCameraBox> {
       }
 
       final camera = cameras.firstWhere(
-        (cam) => cam.lensDirection == CameraLensDirection.back,
-        orElse: () => cameras.first,
+        (cam) => cam.lensDirection == .back,
+        orElse: () => cameras.last,
       );
 
-      final controller = CameraController(
-        camera,
-        ResolutionPreset.medium,
-        enableAudio: false,
-      );
+      final controller = CameraController(camera, .medium, enableAudio: false);
 
       await controller.initialize();
 
@@ -75,11 +68,11 @@ class _ScanCameraBoxState extends State<ScanCameraBox> {
   @override
   Widget build(BuildContext context) {
     return ClipRRect(
-      borderRadius: BorderRadius.circular(20),
+      borderRadius: .circular(20),
       child: AspectRatio(
         aspectRatio: 4 / 3,
         child: Stack(
-          fit: StackFit.expand,
+          fit: .expand,
           children: [
             // Real Camera Preview or Fallback
             if (_isInitialized && _controller != null)
@@ -102,7 +95,9 @@ class _ScanCameraBoxState extends State<ScanCameraBox> {
               const DecoratedBox(
                 decoration: BoxDecoration(color: Colors.black),
                 child: Center(
-                  child: CircularProgressIndicator(color: AppColors.primaryLight),
+                  child: CircularProgressIndicator(
+                    color: AppColors.primaryLight,
+                  ),
                 ),
               ),
 
@@ -162,12 +157,7 @@ class _ScanCameraBoxState extends State<ScanCameraBox> {
                     color: Colors.white,
                     fontWeight: FontWeight.bold,
                     fontSize: 16,
-                    shadows: [
-                      Shadow(
-                        blurRadius: 4,
-                        color: Colors.black,
-                      ),
-                    ],
+                    shadows: [Shadow(blurRadius: 4, color: Colors.black)],
                   ),
                 ),
               ),

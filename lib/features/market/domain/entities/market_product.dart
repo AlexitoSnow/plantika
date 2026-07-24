@@ -6,7 +6,7 @@ class MarketProduct {
   final double rating;
   final String shippingInfo;
   final String badgeText;
-  final String imageEmoji;
+  final String imageUrl;
 
   const MarketProduct({
     required this.id,
@@ -16,6 +16,6 @@ class MarketProduct {
     required this.rating,
     required this.shippingInfo,
     required this.badgeText,
-    required this.imageEmoji,
+    required this.imageUrl,
   });
 }

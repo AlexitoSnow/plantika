@@ -6,10 +6,7 @@ import 'package:plantika/core/themes/app_theme.dart';
 import 'package:plantika/features/market/domain/domain.dart';
 
 class CheckoutView extends StatefulWidget {
-  const CheckoutView({
-    required this.product,
-    super.key,
-  });
+  const CheckoutView({required this.product, super.key});
 
   final MarketProduct product;
 
@@ -34,7 +31,9 @@ class _CheckoutViewState extends State<CheckoutView> {
 
   @override
   Widget build(BuildContext context) {
-    final shippingCost = widget.product.shippingInfo.contains('gratis') ? 0.0 : 3.0;
+    final shippingCost = widget.product.shippingInfo.contains('gratis')
+        ? 0.0
+        : 3.0;
     final totalAmount = widget.product.price + shippingCost;
 
     return Scaffold(
@@ -56,7 +55,6 @@ class _CheckoutViewState extends State<CheckoutView> {
       body: SingleChildScrollView(
         child: Column(
           children: [
-
             Padding(
               padding: const EdgeInsets.all(16),
               child: Column(
@@ -77,13 +75,14 @@ class _CheckoutViewState extends State<CheckoutView> {
                             width: 60,
                             height: 60,
                             decoration: BoxDecoration(
-                              color: AppColors.primaryLight
-                                  .withValues(alpha: 0.3),
+                              color: AppColors.primaryLight.withValues(
+                                alpha: 0.3,
+                              ),
                               borderRadius: BorderRadius.circular(16),
                             ),
                             child: Center(
                               child: Text(
-                                widget.product.imageEmoji,
+                                widget.product.imageUrl,
                                 style: const TextStyle(fontSize: 32),
                               ),
                             ),
@@ -334,10 +333,7 @@ class _CheckoutViewState extends State<CheckoutView> {
 }
 
 class _SectionCard extends StatelessWidget {
-  const _SectionCard({
-    required this.title,
-    required this.child,
-  });
+  const _SectionCard({required this.title, required this.child});
 
   final String title;
   final Widget child;

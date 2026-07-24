@@ -128,15 +128,36 @@ class _ProfileEditViewState extends ConsumerState<ProfileEditView> {
 
                   Column(
                     children: [
-                      Text(
-                        profile.name.trim().isNotEmpty
-                            ? profile.name.trim()
-                            : 'Usuario',
-                        style: const TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.bold,
-                          color: AppColors.primaryDark,
-                        ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(
+                            profile.name.trim().isNotEmpty
+                                ? profile.name.trim()
+                                : 'Usuario',
+                            style: const TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.bold,
+                              color: AppColors.primaryDark,
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                            decoration: BoxDecoration(
+                              color: AppColors.primaryLight,
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: const Text(
+                              'PREMIUM',
+                              style: TextStyle(
+                                fontSize: 10,
+                                fontWeight: FontWeight.bold,
+                                color: AppColors.primaryDark,
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                       Text(
                         profile.email.trim().isNotEmpty
@@ -221,7 +242,7 @@ class _ProfileEditViewState extends ConsumerState<ProfileEditView> {
                   _FormSectionCard(
                     title: 'UBICACIÓN PREESTABLECIDA',
                     child: DropdownButtonFormField<String>(
-                      initialValue: profile.location,
+                      initialValue: locationOptions.contains(profile.location) ? profile.location : null,
                       decoration: InputDecoration(
                         filled: true,
                         fillColor:
