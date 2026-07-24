@@ -14,7 +14,7 @@ const List<MarketProduct> mockMarketProducts = [
     rating: 4.9,
     shippingInfo: 'Envío \$3',
     badgeText: 'Comisión 8%',
-    imageUrl: '$_source/monstera_albo.webp',
+    imageUrl: '${_source}monstera_albo.webp',
   ),
   MarketProduct(
     id: 'cactus_set',
@@ -24,17 +24,17 @@ const List<MarketProduct> mockMarketProducts = [
     rating: 4.7,
     shippingInfo: 'Envío gratis',
     badgeText: 'Venta directa',
-    imageUrl: '$_source/cactus.webp',
+    imageUrl: '${_source}cactus.webp',
   ),
   MarketProduct(
     id: 'orquidea_lila',
     title: 'Orquídea Lila',
-    sellerName: 'OrquideasMx',
+    sellerName: 'Orquídea Lila',
     price: 32.0,
     rating: 5.0,
     shippingInfo: 'Envío \$4',
     badgeText: 'Comisión 10%',
-    imageUrl: '$_source/orquidea_lila.webp',
+    imageUrl: '${_source}orquidea_lila.webp',
   ),
   MarketProduct(
     id: 'pothos_dorado',
@@ -44,7 +44,7 @@ const List<MarketProduct> mockMarketProducts = [
     rating: 4.8,
     shippingInfo: 'Envío gratis',
     badgeText: 'Venta directa',
-    imageUrl: '$_source/pothos_dorado.webp',
+    imageUrl: '${_source}pothos_dorado.webp',
   ),
   MarketProduct(
     id: 'fungicida_org',
@@ -54,7 +54,7 @@ const List<MarketProduct> mockMarketProducts = [
     rating: 4.9,
     shippingInfo: 'Envío \$2',
     badgeText: 'Tratamiento',
-    imageUrl: '$_source/fungicida_organico.webp',
+    imageUrl: '${_source}fungicida_organico.webp',
   ),
   MarketProduct(
     id: 'tierra_prep',
@@ -64,7 +64,7 @@ const List<MarketProduct> mockMarketProducts = [
     rating: 4.8,
     shippingInfo: 'Envío gratis',
     badgeText: 'Nutrición',
-    imageUrl: '$_source/tierra_preparada.webp',
+    imageUrl: '${_source}tierra_preparada.webp',
   ),
 ];
 

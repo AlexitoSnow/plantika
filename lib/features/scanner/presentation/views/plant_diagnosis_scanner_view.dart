@@ -31,9 +31,13 @@ class _PlantDiagnosisScannerViewState extends State<PlantDiagnosisScannerView> {
     try {
       final cameras = await availableCameras();
       if (cameras.isNotEmpty) {
+        final backCamera = cameras.firstWhere(
+          (camera) => camera.lensDirection == CameraLensDirection.back,
+          orElse: () => cameras.first,
+        );
         _cameraController = CameraController(
-          cameras.last,
-          .medium,
+          backCamera,
+          ResolutionPreset.medium,
           enableAudio: false,
         );
         await _cameraController!.initialize();
